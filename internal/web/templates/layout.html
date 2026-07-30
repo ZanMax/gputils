@@ -1,0 +1,41 @@
+{{define "layout"}}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>gputils — {{.Title}}</title>
+<style>
+body{font-family:-apple-system,system-ui,sans-serif;background:#0b0e14;color:#e6edf3;margin:0;padding:0}
+header{background:#11161d;padding:14px 24px;border-bottom:1px solid #1f2630;display:flex;align-items:center;gap:24px}
+header h1{margin:0;font-size:18px}
+header nav a{color:#9fb3c8;text-decoration:none;margin-right:16px}
+header nav a:hover{color:#fff}
+main{max-width:1100px;margin:24px auto;padding:0 24px}
+.card{background:#11161d;border:1px solid #1f2630;border-radius:8px;padding:16px;margin-bottom:16px}
+.row{display:flex;gap:16px;flex-wrap:wrap}
+.gpu{flex:1;min-width:280px}
+.kv{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px dashed #1f2630;font-size:13px}
+.kv:last-child{border:0}
+input,select,button{background:#0b0e14;color:#e6edf3;border:1px solid #2a3441;border-radius:4px;padding:6px 10px;font-size:13px}
+button{cursor:pointer;background:#1f6feb;border-color:#1f6feb}
+button:hover{background:#388bfd}
+label{display:block;margin:8px 0 4px;font-size:12px;color:#9fb3c8}
+.bar{background:#1f2630;height:6px;border-radius:3px;overflow:hidden;margin-top:4px}
+.bar > div{background:#1f6feb;height:100%}
+.muted{color:#7d8a9b;font-size:12px}
+.err{color:#f85149}
+.ok{color:#3fb950}
+</style>
+</head>
+<body>
+<header>
+<h1>gputils</h1>
+<nav>
+<a href="/">Dashboard</a>
+<a href="/power">Power</a>
+<a href="/fan">Fan</a>
+<a href="/logout">Logout</a>
+</nav>
+</header>
+<main>{{template "content" .}}</main>
+</body>
+</html>{{end}}

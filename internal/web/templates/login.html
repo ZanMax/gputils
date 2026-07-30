@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>gputils — auth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Major+Mono+Display&display=swap" rel="stylesheet">
+<script>
+(function(){
+  try{
+    var t = localStorage.getItem('gputils.theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+  }catch(e){}
+})();
+</script>
+<style>
+:root{
+  --bg:#07090c;
+  --bg-grid:#0c1014;
+  --panel:#0e1318;
+  --panel-2:#11161d;
+  --line:#1a2230;
+  --line-2:#243042;
+  --ink:#d8e2ee;
+  --ink-dim:#6b7a8f;
+  --ink-faint:#3c4858;
+  --cyan:#00e7ff;
+  --cyan-soft:rgba(0,231,255,.12);
+  --magenta:#ff2d75;
+  --magenta-soft:rgba(255,45,117,.08);
+  --scan-opacity:.012;
+  --glow-1:rgba(0,231,255,.08);
+  --glow-2:rgba(255,45,117,.05);
+}
+html[data-theme="light"]{
+  --bg:#f2efe6;
+  --bg-grid:#e8e3d4;
+  --panel:#fbf9f2;
+  --panel-2:#f6f3e8;
+  --line:#d8d2bf;
+  --line-2:#bdb5a0;
+  --ink:#141820;
+  --ink-dim:#5b6577;
+  --ink-faint:#8a8675;
+  --cyan:#0883a5;
+  --cyan-soft:rgba(8,131,165,.12);
+  --magenta:#c71752;
+  --magenta-soft:rgba(199,23,82,.1);
+  --scan-opacity:.025;
+  --glow-1:rgba(8,131,165,.06);
+  --glow-2:rgba(199,23,82,.04);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%}
+body{
+  font-family:'JetBrains Mono',ui-monospace,monospace;
+  background:var(--bg);
+  color:var(--ink);
+  display:flex;align-items:center;justify-content:center;
+  background-image:
+    linear-gradient(var(--bg-grid) 1px,transparent 1px),
+    linear-gradient(90deg,var(--bg-grid) 1px,transparent 1px);
+  background-size:48px 48px;
+  position:relative;overflow:hidden;
+}
+html[data-theme="light"] body{background-image:none}
+body::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 30%,var(--glow-1),transparent 60%),
+             radial-gradient(ellipse at 80% 110%,var(--glow-2),transparent 55%);
+  pointer-events:none;
+}
+body::after{
+  content:"";position:absolute;inset:0;
+  background-image:repeating-linear-gradient(0deg,rgba(128,128,128,var(--scan-opacity)) 0 1px,transparent 1px 3px);
+  pointer-events:none;mix-blend-mode:overlay;
+}
+html[data-theme="light"] body::after{display:none}
+.box{
+  position:relative;z-index:1;
+  width:380px;max-width:calc(100vw - 32px);
+  background:linear-gradient(180deg,var(--panel),var(--panel-2));
+  border:1px solid var(--line);
+  padding:38px 38px 36px;
+  border-radius:3px;
+}
+@media (max-width:480px){
+  .box{padding:28px 22px 26px}
+  .logo{font-size:26px;margin-bottom:22px}
+  input{padding:13px 12px;font-size:14px}
+  button{padding:14px 0;font-size:11px}
+}
+.box::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--cyan),transparent);
+}
+.logo{
+  font-family:'Major Mono Display',monospace;
+  font-size:32px;
+  letter-spacing:-.02em;line-height:1;
+  margin-bottom:28px;
+  color:var(--ink);
+}
+.logo span{color:var(--cyan)}
+label{
+  display:block;
+  font-size:9px;color:var(--ink-dim);
+  text-transform:uppercase;letter-spacing:.2em;
+  margin:18px 0 6px;
+}
+label:first-of-type{margin-top:0}
+input{
+  width:100%;
+  background:var(--bg);
+  border:1px solid var(--line-2);
+  color:var(--ink);
+  font-family:inherit;font-size:13px;
+  padding:11px 12px;
+  border-radius:2px;
+  outline:none;
+  transition:all .15s ease;
+}
+input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px var(--cyan-soft)}
+button{
+  width:100%;
+  margin-top:26px;
+  background:transparent;
+  border:1px solid var(--cyan);
+  color:var(--cyan);
+  font-family:inherit;
+  font-size:11px;text-transform:uppercase;letter-spacing:.25em;
+  padding:13px 0;
+  cursor:pointer;
+  border-radius:2px;
+  transition:all .15s ease;
+}
+button:hover{
+  background:var(--cyan-soft);
+  box-shadow:0 0 16px var(--cyan-soft);
+}
+.err{
+  margin-top:18px;
+  font-size:10px;text-transform:uppercase;letter-spacing:.15em;
+  color:var(--magenta);
+  border:1px solid var(--magenta);
+  background:var(--magenta-soft);
+  padding:9px 12px;border-radius:2px;
+}
+</style>
+</head>
+<body>
+<form class="box" method="post" action="/login">
+  <div class="logo">gpu<span>·</span>utils</div>
+  <label for="u">Operator</label>
+  <input id="u" name="username" autocomplete="username" required autofocus>
+  <label for="p">Passcode</label>
+  <input id="p" name="password" type="password" autocomplete="current-password" required>
+  <button type="submit">Engage</button>
+  {{if .Error}}<div class="err">⚠ {{.Error}}</div>{{end}}
+</form>
+</body>
+</html>

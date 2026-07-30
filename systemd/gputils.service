@@ -1,0 +1,13 @@
+[Unit]
+Description=gputils unified NVIDIA GPU control and monitoring
+After=multi-user.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/gputils serve --config /etc/gputils/config.yaml
+Restart=on-failure
+RestartSec=5
+User=root
+
+[Install]
+WantedBy=multi-user.target
